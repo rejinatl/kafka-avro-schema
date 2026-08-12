@@ -1,0 +1,48 @@
+{
+  "name": "OrderEvent",
+  "namespace": "com.kraft.kafka.generated",
+  "doc": "Order event",
+  "type": "record",
+  "fields": [
+    {
+      "name": "id",
+        "type": ["null","long"],
+        "default": null,
+        "doc": "Primary Key"
+    },
+    {
+      "name": "orderNumber",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "Order number"
+    },
+    {
+      "name": "status",
+      "type": {
+        "type": "string",
+        "doc": "status ID"
+      }
+    },
+    {
+      "name": "description",
+      "type": {
+        "type": "string",
+        "doc": "description"
+      }
+    },
+    {
+      "name": "amount",
+      "type": {
+        "type": "string",
+        "doc": "amount"
+      }
+    },
+    {
+      "name": "currency",
+      "type": {
+        "type": "string",
+        "doc": "currency"
+      }
+    }
+  ]
+}

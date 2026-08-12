@@ -1,0 +1,40 @@
+server:
+  port: 8085
+spring:
+  application:
+    name: kafka
+  kafka:
+    bootstrap-servers: localhost:9094,localhost:9095,localhost:9096
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      #value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      value-serializer: io.confluent.kafka.serializers.KafkaAvroSerializer
+      acks: all
+      retries: 3
+      batch-size: 16384
+      linger-ms: 5
+      buffer-memory: 33554432
+      compression: none
+      properties:
+        schema:
+          registry:
+            url: http://localhost:8081
+        spring.json.type.mapping:
+          order: com.kraft.kafka.dto.OrderEvent
+          history: com.kraft.kafka.dto.HistoryEvent
+        enable:
+          idempotence: true
+        max.in.flight.requests.per.connection: 1
+        #spring.json.add.type.headers: true
+  logging:
+    level:
+      org.springframework.kafka: INFO
+      org.apache.kafka: WARN
+kafka:
+  topics:
+    order: purchase-orders
+    orderDlt: purchase-orders.DLT
+    orderHistory: order-history
+    orderHistoryDlt: orderHistory.DLT
+    orderHistoryArchive: orderHistoryArchive
+    orderHistoryArchiveDlt: orderHistoryArchive.DLT
